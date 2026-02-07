@@ -1,0 +1,45 @@
+# Tomcat
+server:
+  port: 9201
+  servlet:
+    encoding:
+      charset: UTF-8
+
+# Spring
+spring:
+  http:
+    multipart:
+      maxFileSize: 100Mb
+      maxRequestSize: 100Mb
+  application:
+    # 应用名称
+    name: tpj-system
+  profiles:
+    # 环境配置
+    active: ${env}
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: ${registryhost}:8848
+        namespace: ${nacos.ns}
+        group: ${nacos.group}
+      config:
+        # 配置中心地址
+        server-addr: ${registryhost}:8848
+        namespace: ${nacos.ns}
+        group: ${nacos.group}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs[0]:
+          dataId: tpj-application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+          group: ${nacos.group}
+          refresh: true
+    i18n:
+      data-id-prefix: messages
+      group: ${nacos.group}
+# mybatis配置
+#management:
+#  auditevents:
+#    enabled: true

@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.email.sender.config.EmailConfig,\
+  com.email.sender.service.EmailService

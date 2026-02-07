@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your verification code</title>
+    <style>
+        /* 基础样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f7f9fc;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(135deg, #4a90e2, #5c6bc0);
+            padding: 30px 20px;
+            font-size: 12px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 30px 20px;
+        }
+
+        /* 验证码样式 */
+        .code-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .verification-code {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #4a90e2;
+            padding: 15px 0;
+            letter-spacing: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            background: #4a90e2;
+            color: #ffffff;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .btn:hover {
+            background: #3a80d2;
+        }
+
+        /* 底部样式 */
+        .footer {
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #f1f1f1;
+        }
+
+        /* 响应式调整 */
+        @media only screen and (max-width: 600px) {
+            .verification-code {
+                font-size: 24px;
+                letter-spacing: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <!-- 头部区域 -->
+        <div class="header">
+            <h1 th:text="${siteName ?: '我的应用'}">我的应用</h1>
+            <p>Security verification</p>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content">
+            <p>Hello,<span th:text="${username ?: '用户'}">用户</span>：</p>
+
+            <p>You are currently undergoing identity verification. Your verification code is as follows:</p>
+
+            <!-- 验证码展示区 -->
+            <div class="code-container">
+                <div class="verification-code" th:text="${verificationCode}">8A7B6C</div>
+            </div>
+
+            <p>The verification code is valid for  <span th:text="${expirationMinutes ?: 5}">5</span>minutes, please use it as soon as possible.</p>
+
+            <p>If you did not request a verification code, it may have been a mistake by someone else. Please disregard this email.</p>
+
+            <p>If you have any questions, please contact our customer service team.</p>
+        </div>
+
+        <!-- 底部区域 -->
+        <div class="footer">
+            <p th:text="${siteName ?: '我的应用'}">我的应用</p>
+            <p>This is an automatically sent email. Please do not reply</p>
+            <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2023</span> All rights reserved</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
